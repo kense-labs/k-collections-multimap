@@ -3,8 +3,18 @@
 建议导入名为 `collections_multimap`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-values_for(input, options) -> Result
-multimap_diagnostic(error) -> Diagnostic
+bound(m, tag, upper) -> i64
+add(m, key, value)
+values_for(m, key, out) -> i64
+count_for(m, key) -> i64
+contains(m, key) -> bool
+erase(m, key, occurrence) -> i64
+erase_all(m, key) -> i64
+len(m) -> i64
+is_empty(m) -> bool
+clear(m)
+each_pair(m) { key, value => ... }
+multimap_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
